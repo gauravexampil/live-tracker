@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Live Location Tracker</title>
+</head>
+<body>
+<h2>Your Real-Time Location</h2>
+
+<p id="status">Waiting for user permission...</p>
+<p><strong>Latitude:</strong> <span id="lat"></span></p>
+<p><strong>Longitude:</strong> <span id="lon"></span></p>
+
+<script>
+if ("geolocation" in navigator) {
+    document.getElementById("status").innerText = "Requesting Location Permission...";
+
+    navigator.geolocation.watchPosition(
+        (position) => {
+            document.getElementById("status").innerText = "Tracking live location...";
+            document.getElementById("lat").innerText = position.coords.latitude;
+            document.getElementById("lon").innerText = position.coords.longitude;
+        },
+        (error) => {
+            document.getElementById("status").innerText = "Location access denied.";
+        }
+    );
+} else {
+    document.getElementById("status").innerText = "Geolocation not supported.";
+}
+</script>
+
+</body>
+</html>
